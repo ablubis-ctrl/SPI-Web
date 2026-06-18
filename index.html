@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Klima.id — Eksplorasi Data Iklim Indonesia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/landing.css" />
+</head>
+<body>
+
+  <!-- Background grid texture -->
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <!-- Animated atmosphere blobs -->
+  <div class="atmosphere" aria-hidden="true">
+    <div class="atm-blob atm-1"></div>
+    <div class="atm-blob atm-2"></div>
+    <div class="atm-blob atm-3"></div>
+  </div>
+
+  <!-- ── Navigation ── -->
+  <nav class="nav" id="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <span class="nav-logo-mark">K</span>
+        <span class="nav-logo-text">Klima<span class="nav-logo-dot">.id</span></span>
+      </a>
+      <div class="nav-links">
+        <a href="section1.html" class="nav-link">Reanalisis</a>
+        <a href="section2.html" class="nav-link">Data Grid</a>
+        <a href="section3.html" class="nav-link" >Satelit</a>
+        <a href="section1.html" class="nav-cta">Mulai Eksplorasi</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ── Hero ── -->
+  <section class="hero">
+    <div class="hero-inner">
+    <div class="hero-left">
+        <p class="hero-eyebrow-text">Sains Perubahan Iklim · PBL 2026</p>
+        <h1 class="hero-title">
+          <span class="hero-title-line reveal" style="--d:0.05s">Eksplorasi Data Iklim</span>
+          <span class="hero-title-line reveal" style="--d:0.15s">Indonesia Berdasarkan</span>
+          <span class="hero-title-line reveal" style="--d:0.25s">Tiga Sumber Data</span>
+        </h1>
+          <p class="hero-desc reveal" style="--d:0.4s">
+            Membaca tren cuaca dari masa lalu hingga hari ini lewat kombinasi cerdas data historis, pemetaan wilayah, dan 
+            pantulan satelit. Yuk, lihat bagaimana iklim Indonesia berubah dari tiga sudut pandang berbeda.
+          </p>
+        <div class="hero-actions reveal" style="--d:0.55s">
+          <a href="section1.html" class="btn-primary">Mulai Eksplorasi</a>
+          <a href="#sections" class="btn-ghost">Lihat Semua Fitur</a>
+        </div>
+      </div>
+
+      <div class="hero-right reveal" style="--d:0.3s">
+        <div class="hero-chart-wrap">
+          <div class="hero-chart-header">
+            <span class="hero-chart-title">Suhu rata-rata tahunan — Jakarta (ERA5)</span>
+            <span class="hero-chart-stat" id="cur-temp">—</span>
+          </div>
+          <div style="position:relative; width:100%; height:220px;">
+            <canvas id="heroChart" role="img" 
+              aria-label="Line chart time series suhu rata-rata tahunan Jakarta ERA5 1994-2024">
+            </canvas>
+          </div>
+          <div class="hero-chart-tags">
+            <span class="hero-tag hero-tag-green">ERA5 · ECMWF</span>
+            <span class="hero-tag">1994 – 2024</span>
+            <span class="hero-tag">Jakarta, DKI</span>
+          </div>
+      </div>
+    </div>
+
+    <!-- </div> -->
+
+    <!-- Scroll indicator -->
+    <!-- <div class="scroll-indicator" aria-hidden="true">
+      <div class="scroll-line"></div>
+      <span class="scroll-text">Gulir</span>
+    </div> -->
+ </section>
+
+  <!-- ── Section Cards ── -->
+  <section class="sections" id="sections">
+    <div class="sections-inner">
+
+      <div class="sections-header">
+        <p class="sections-label">Tiga Modul Eksplorasi</p>
+        <h2 class="sections-title">Pilih jenis data yang ingin Anda ketahui</h2>
+      </div>
+
+      <div class="cards-grid">
+
+        <!-- Card 1: Reanalisis -->
+        <a href="section1.html" class="module-card card-reanalisis">
+          <div class="card-number">01</div>
+          <div class="card-icon-wrap">
+            <svg class="card-icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <polyline points="4,36 14,20 22,28 32,12 44,18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="14" cy="20" r="2.5" fill="currentColor"/>
+              <circle cx="22" cy="28" r="2.5" fill="currentColor"/>
+              <circle cx="32" cy="12" r="2.5" fill="currentColor"/>
+            </svg>
+          </div>
+          <div class="card-tag">ERA5 · Open-Meteo</div>
+          <h3 class="card-title">Data Reanalisis</h3>
+          <p class="card-desc">
+            Time series suhu, curah hujan, angin, dan evapotranspirasi
+            untuk 25+ kota Indonesia. Analisis 30 tahun (1994–2024)
+            dengan visualisasi anomali El Nino dan La Nina.
+          </p>
+          <div class="card-features">
+            <span class="card-feat">Time series 30 tahun</span>
+            <span class="card-feat">Klimatologi bulanan</span>
+            <span class="card-feat">Anomali ENSO</span>
+          </div>
+          <div class="card-arrow">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+          </div>
+        </a>
+
+        <!-- Card 2: Data Grid -->
+        <a href="section2.html" class="module-card card-grid">
+          <div class="card-number">02</div>
+          <div class="card-icon-wrap">
+            <svg class="card-icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="4" y="4" width="18" height="18" rx="2" stroke="currentColor" stroke-width="2"/>
+              <rect x="26" y="4" width="18" height="18" rx="2" stroke="currentColor" stroke-width="2"/>
+              <rect x="4" y="26" width="18" height="18" rx="2" stroke="currentColor" stroke-width="2"/>
+              <rect x="26" y="26" width="18" height="18" rx="2" stroke="currentColor" stroke-width="2" opacity="0.4"/>
+            </svg>
+          </div>
+          <div class="card-tag">ERA5 · Leaflet.js</div>
+          <h3 class="card-title">Distribusi Spasial</h3>
+          <p class="card-desc">
+            Peta distribusi spasial variabel iklim di seluruh Indonesia
+            dari data ERA5 resolusi 0.25 derajat. Visualisasi pola
+            geografis yang tidak terlihat dari data titik tunggal.
+          </p>
+          <div class="card-features">
+            <span class="card-feat">Peta interaktif</span>
+            <span class="card-feat">25+ titik grid</span>
+            <span class="card-feat">Gradasi nilai spasial</span>
+          </div>
+          <div class="card-arrow">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+          </div>
+        </a>
+
+        <!-- Card 3: Satelit -->
+        <a href="section3.html" class="module-card card-satelit">
+          <div class="card-number">03</div>
+          <div class="card-icon-wrap">
+            <svg class="card-icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="24" cy="24" r="10" stroke="currentColor" stroke-width="2"/>
+              <circle cx="24" cy="24" r="18" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 3" opacity="0.5"/>
+              <line x1="24" y1="4" x2="24" y2="14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <line x1="38" y1="10" x2="31" y2="17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="card-tag">Google Earth Engine</div>
+          <h3 class="card-title">Citra Satelit</h3>
+          <p class="card-desc">
+            Peta distribusi spasial suhu, curah hujan, dan evapotranspirasi
+            seluruh Indonesia berbasis Google Earth Engine. Klik wilayah
+            manapun untuk melihat grafik time series per tahun.
+          </p>
+          <div class="card-features">
+            <span class="card-feat">Peta gradasi spasial</span>
+            <span class="card-feat">Klik untuk grafik</span>
+            <span class="card-feat">T2m · ET · CH</span>
+          </div>
+          <div class="card-arrow">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+          </div>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Data Source Strip (sumber data)── -->
+  <section class="source-section">
+  <div class="source-inner">
+    <p class="sections-label">Sumber Data</p>
+    <p class="sections-title" style="margin-bottom: 1.5rem;">Data yang digunakan</p>
+    <div class="src-grid">
+
+      <div class="src-card">
+        <div class="src-front">
+          <div class="src-icon src-icon-green">ERA5</div>
+          <p class="src-name">ERA5 · ECMWF</p>
+          <p class="src-sub">Reanalisis atmosfer global</p>
+          <div class="src-tags">
+            <span class="src-tag src-tag-green">Reanalisis</span>
+            <span class="src-tag">0.25°</span>
+            <span class="src-tag">1940–kini</span>
+          </div>
+        </div>
+        <div class="src-back">
+          <p class="src-back-title">ERA5 · ECMWF</p>
+          <p class="src-back-desc">Menggabungkan simulasi komputer cerdas dan catatan sejarah cuaca. Dapat melihat tren perubahan iklim dari dekade lalu hingga hari ini.</p>
+          <p class="src-back-stat">Resolusi: <strong>~28 km</strong> · Variabel: <strong>suhu, angin, RH, CH</strong></p>
+        </div>
+      </div>
+
+      <div class="src-card">
+        <div class="src-front">
+          <div class="src-icon src-icon-blue">API</div>
+          <p class="src-name">Open-Meteo</p>
+          <p class="src-sub">Akses API ERA5 gratis</p>
+          <div class="src-tags">
+            <span class="src-tag src-tag-blue">Open source</span>
+            <span class="src-tag">REST API</span>
+            <span class="src-tag">Harian</span>
+          </div>
+        </div>
+        <div class="src-back">
+          <p class="src-back-title">Open-Meteo API</p>
+          <p class="src-back-desc">Pintu masuk gratisan tanpa perlu ribet daftar API key. Kami menggunakannya untuk menarik data riwayat cuaca tiap kota secara cepat, langsung ke dalam sistem visualisasi.</p>
+          <p class="src-back-stat">Format: <strong>JSON</strong> · Endpoint: <strong>archive-api.open-meteo.com</strong></p>
+        </div>
+      </div>
+
+      <div class="src-card">
+        <div class="src-front">
+          <div class="src-icon src-icon-amber">GEE</div>
+          <p class="src-name">Google Earth Engine</p>
+          <p class="src-sub">Platform analisis satelit skala global</p>
+          <div class="src-tags">
+            <span class="src-tag src-tag-amber">Satelit</span>
+            <span class="src-tag">ERA5-Land</span>
+            <span class="src-tag">9 km</span>
+          </div>
+        </div>
+        <div class="src-back">
+          <p class="src-back-title">Google Earth Engine</p>
+          <p class="src-back-desc">Platform berbasis cloud dari Google yang super cepat. Kami menggunakannya untuk memproses dan menampilkan peta sebaran iklim Indonesia secara interaktif dan rapi.</p>
+          <p class="src-back-stat">Dataset: <strong>ERA5-Land · ECMWF</strong> · Resolusi: <strong>~9 km</strong></p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+ <!-- ── About / Komparasi Section ── -->
+<section class="about" id="about">
+  <div class="about-inner-new">
+
+    <div class="about-top">
+      <p class="about-label">Tentang Proyek</p>
+      <h2 class="about-title-new">Mengapa tiga <em>jenis data berbeda?</em></h2>
+      <p class="about-lead">Tidak ada satu sumber data yang cukup untuk memahami iklim Indonesia secara menyeluruh. Reanalisis, data grid, dan satelit masing-masing memiliki keunggulan dan keterbatasan yang saling melengkapi.</p>
+    </div>
+
+    <div class="comp-wrap">
+      <div class="comp-header">
+        <span class="comp-title">Perbandingan karakteristik data</span>
+        <div class="dim-tabs">
+          <button class="dtab active" onclick="showDim('resolusi', this)">Resolusi</button>
+          <button class="dtab" onclick="showDim('cakupan', this)">Cakupan Waktu</button>
+          <button class="dtab" onclick="showDim('variabel', this)">Variabel</button>
+        </div>
+      </div>
+
+      <!-- Tab 1: Resolusi -->
+      <div id="dim-resolusi" class="dim-panel">
+        <div class="comp-grid">
+          <div class="cg-head"></div>
+          <div class="cg-head cg-teal">Reanalisis</div>
+          <div class="cg-head cg-blue">Data Grid</div>
+          <div class="cg-head cg-amber">Satelit</div>
+
+          <div class="cg-label">Spasial</div>
+          <div class="cg-cell cg-bar-cell">
+            <div class="cell-val">~28 km</div>
+            <div class="bar-wrap"><div class="bar-fill bar-teal" style="width:25%"></div></div>
+          </div>
+          <div class="cg-cell cg-bar-cell">
+            <div class="cell-val">~28 km</div>
+            <div class="bar-wrap"><div class="bar-fill bar-blue" style="width:25%"></div></div>
+          </div>
+          <div class="cg-cell cg-bar-cell">
+            <!-- GANTI: nilai resolusi spasial satelit (rata-rata dari 6 variabel) -->
+            <div class="cell-val">250 m – 11 km</div>
+            <div class="bar-wrap"><div class="bar-fill bar-amber" style="width:90%"></div></div>
+          </div>
+
+          <div class="cg-label">Temporal</div>
+          <div class="cg-cell cg-bar-cell">
+            <div class="cell-val">1 jam</div>
+            <div class="bar-wrap"><div class="bar-fill bar-teal" style="width:95%"></div></div>
+          </div>
+          <div class="cg-cell cg-bar-cell">
+            <div class="cell-val">Harian</div>
+            <div class="bar-wrap"><div class="bar-fill bar-blue" style="width:55%"></div></div>
+          </div>
+          <div class="cg-cell cg-bar-cell">
+            <!-- GANTI: resolusi temporal satelit -->
+            <div class="cell-val">Harian – 16 hari</div>
+            <div class="bar-wrap"><div class="bar-fill bar-amber" style="width:40%"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 2: Cakupan Waktu -->
+      <div id="dim-cakupan" class="dim-panel hidden">
+        <div class="comp-grid">
+          <div class="cg-head"></div>
+          <div class="cg-head cg-teal">Reanalisis</div>
+          <div class="cg-head cg-blue">Data Grid</div>
+          <div class="cg-head cg-amber">Satelit</div>
+
+          <div class="cg-label">Mulai sejak</div>
+          <div class="cg-cell cg-center">
+            <div class="cell-val">1940</div>
+            <!-- <div class="cell-sub">85+ tahun</div> -->
+          </div>
+          <div class="cg-cell cg-center">
+            <div class="cell-val">1994</div>
+            <!-- <div class="cell-sub">30 tahun (platform ini)</div> -->
+          </div>
+          <div class="cg-cell cg-center">
+            <!-- GANTI: tahun mulai data satelit (cek ke temanmu) -->
+            <div class="cell-val">2000–2001</div>
+            <!-- <div class="cell-sub">~25 tahun</div> -->
+          </div>
+
+          <div class="cg-label">Kedalaman historis</div>
+          <div class="cg-cell">
+            <div class="bar-wrap full"><div class="bar-fill bar-teal" style="width:100%"></div></div>
+          </div>
+          <div class="cg-cell">
+            <div class="bar-wrap full"><div class="bar-fill bar-blue" style="width:35%"></div></div>
+          </div>
+          <div class="cg-cell">
+            <!-- GANTI: proporsi bar sesuai cakupan waktu satelit -->
+            <div class="bar-wrap full"><div class="bar-fill bar-amber" style="width:29%"></div></div>
+          </div>
+
+          <div class="cg-label">Konsistensi data</div>
+          <div class="cg-cell cg-center">
+            <span class="badge-pill pill-teal">Sangat tinggi</span>
+          </div>
+          <div class="cg-cell cg-center">
+            <span class="badge-pill pill-blue">Tinggi</span>
+          </div>
+          <div class="cg-cell cg-center">
+            <span class="badge-pill pill-amber">Bergantung sensor</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 3: Variabel -->
+      <div id="dim-variabel" class="dim-panel hidden">
+        <div class="comp-grid">
+          <div class="cg-head"></div>
+          <div class="cg-head cg-teal">Reanalisis</div>
+          <div class="cg-head cg-blue">Data Grid</div>
+          <div class="cg-head cg-amber">Satelit</div>
+
+          <div class="cg-label">Suhu udara (T2m)</div>
+          <div class="cg-cell cg-center"><span class="check check-teal">✓</span></div>
+          <div class="cg-cell cg-center"><span class="check check-teal">✓</span></div>
+          <!-- GANTI: centang jika satelit punya T2m, silang jika tidak -->
+          <div class="cg-cell cg-center"><span class="cross">✗</span></div>
+
+          <div class="cg-label">Curah hujan (GPM)</div>
+          <div class="cg-cell cg-center"><span class="cross">✗</span></div>
+          <div class="cg-cell cg-center"><span class="cross">✗</span></div>
+          <!-- GANTI: GPM tersedia atau tidak -->
+          <div class="cg-cell cg-center"><span class="check check-amber">✓</span></div>
+
+          <div class="cg-label">Kecepatan angin</div>
+          <div class="cg-cell cg-center"><span class="check check-teal">✓</span></div>
+          <div class="cg-cell cg-center"><span class="check check-teal">✓</span></div>
+          <!-- GANTI: satelit punya angin atau tidak -->
+          <div class="cg-cell cg-center"><span class="cross">✗</span></div>
+
+          <div class="cg-label">Evapotranspirasi</div>
+          <div class="cg-cell cg-center"><span class="check check-teal">✓</span></div>
+          <div class="cg-cell cg-center"><span class="check check-teal">✓</span></div>
+          <!-- GANTI: ET aktual dari MODIS atau tidak -->
+          <div class="cg-cell cg-center"><span class="check check-amber">✓</span></div>
+
+          <div class="cg-label">Kelembaban relatif</div>
+          <div class="cg-cell cg-center"><span class="check check-teal">✓</span></div>
+          <div class="cg-cell cg-center"><span class="check check-teal">✓</span></div>
+          <!-- GANTI: RH dari satelit tersedia atau tidak -->
+          <div class="cg-cell cg-center"><span class="cross">✗</span></div>
+
+          <div class="cg-label">Radiasi permukaan</div>
+          <div class="cg-cell cg-center"><span class="check check-teal">✓</span></div>
+          <div class="cg-cell cg-center"><span class="check check-teal">✓</span></div>
+          <!-- GANTI: radiasi dari satelit tersedia atau tidak -->
+          <div class="cg-cell cg-center"><span class="cross">✗</span></div>
+
+          <div class="cg-label">LST permukaan</div>
+          <div class="cg-cell cg-center"><span class="cross">✗</span></div>
+          <div class="cg-cell cg-center"><span class="cross">✗</span></div>
+          <!-- GANTI: LST dari MODIS/Landsat tersedia atau tidak -->
+          <div class="cg-cell cg-center"><span class="check check-amber">✓</span></div>
+
+          <div class="cg-label">NDVI / tutupan lahan</div>
+          <div class="cg-cell cg-center"><span class="cross">✗</span></div>
+          <div class="cg-cell cg-center"><span class="cross">✗</span></div>
+          <!-- GANTI: NDVI tersedia di GEE App atau tidak -->
+          <div class="cg-cell cg-center"><span class="check check-amber">✓</span></div>   
+      </div>
+
+      <div class="comp-legend">
+        <div class="leg-item"><div class="leg-dot leg-teal"></div>Reanalisis ERA5</div>
+        <div class="leg-item"><div class="leg-dot leg-blue"></div>Data Grid ERA5</div>
+        <div class="leg-item"><div class="leg-dot leg-amber"></div>Citra Satelit (GEE)</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+  <!-- ── Footer ── -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-left">
+        <span class="footer-logo">Klima<span>.id</span></span>
+        <p class="footer-tagline">Eksplorasi Data Iklim Indonesia</p>
+      </div>
+      <div class="footer-right">
+        <p>Sains Perubahan Iklim · PBL Kelompok 8 · IPB University · 2026</p>
+        <p>Data: <a href="https://open-meteo.com" target="_blank">Open-Meteo</a> · ERA5 oleh ECMWF · Google Earth Engine</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+  <script src="js/landing.js"></script>
+
+</body>
+</html>

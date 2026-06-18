@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SPI-PBEL — ERA5 Reanalisis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/section2.css" />
+</head>
+<body>
+
+  <header class="header">
+    <div class="header-inner">
+      <div class="header-left">
+        <a href="index.html" class="back-link">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M19 12H5M12 5l-7 7 7 7"/>
+          </svg>
+          Beranda
+        </a>
+        <div class="header-divider"></div>
+        <div>
+          <h1 class="site-title">Klima.id</h1>
+          <p class="site-subtitle">Data Reanalisis ERA5</p>
+        </div>
+      </div>
+      <div class="header-right">
+        <span class="badge badge-green">ERA5 · Open-Meteo</span>
+        <span class="badge badge-slate">1994 – 2024</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-container">
+
+    <!-- Section label -->
+    <div class="section-label">
+      <span class="section-number">01</span>
+      <span class="section-name">Data Reanalisis ERA5</span>
+    </div>
+
+    <!-- Control Panel -->
+    <section class="control-panel card">
+      <div class="controls-grid">
+
+        <div class="ctrl-group">
+          <label for="citySelect">Lokasi</label>
+          <div class="select-wrap">
+            <select id="citySelect"></select>
+          </div>
+        </div>
+
+        <div class="ctrl-group">
+          <label for="varSelect">Variabel Iklim</label>
+          <div class="select-wrap">
+            <select id="varSelect">
+              <option value="temp">Suhu (Maks dan Min Harian)</option>
+              <option value="precip">Curah Hujan</option>
+              <option value="wind">Kecepatan Angin Maks</option>
+              <option value="humidity">Kelembaban Relatif</option>
+              <option value="radiation">Radiasi Matahari</option>
+              <option value="et0">Evapotranspirasi</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="ctrl-group">
+          <label for="modeSelect">Mode Tampilan</label>
+          <div class="select-wrap">
+            <select id="modeSelect">
+              <option value="single">Tahun Spesifik</option>
+              <option value="climatology">Klimatologi 30 Tahun</option>
+              <option value="anomaly">Anomali vs Baseline</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="ctrl-group" id="yearGroup">
+          <label for="yearSelect">Tahun</label>
+          <div class="select-wrap">
+            <select id="yearSelect"></select>
+          </div>
+        </div>
+
+        <div class="ctrl-group ctrl-action">
+          <label>&nbsp;</label>
+          <button class="btn-fetch" id="fetchBtn" onclick="fetchClimateData()">
+            <span id="btnText">Ambil Data ERA5</span>
+            <span id="btnSpinner" class="spinner hidden"></span>
+          </button>
+        </div>
+
+      </div>
+
+      <!-- ENSO Tag Pills -->
+      <div class="enso-row" id="ensoRow">
+        <span class="enso-label">Tandai tahun:</span>
+        <button class="enso-pill pill-elnino active" data-type="elnino" onclick="UI.toggleEnso('elnino', this)">El Nino</button>
+        <button class="enso-pill pill-lanina active" data-type="lanina" onclick="UI.toggleEnso('lanina', this)">La Nina</button>
+        <span class="enso-hint" id="ensoHint"></span>
+      </div>
+    </section>
+
+    <!-- Metric Cards -->
+    <section class="metrics-row" id="metricsRow">
+      <div class="metric-card" id="cardAvg">
+        <div class="metric-label">Rata-rata</div>
+        <div class="metric-value" id="mAvg">—</div>
+        <div class="metric-unit" id="mUnitAvg"></div>
+      </div>
+      <div class="metric-card" id="cardMax">
+        <div class="metric-label">Maksimum</div>
+        <div class="metric-value" id="mMax">—</div>
+        <div class="metric-unit" id="mUnitMax"></div>
+      </div>
+      <div class="metric-card" id="cardMin">
+        <div class="metric-label">Minimum</div>
+        <div class="metric-value" id="mMin">—</div>
+        <div class="metric-unit" id="mUnitMin"></div>
+      </div>
+      <div class="metric-card" id="cardTotal">
+        <div class="metric-label">Total / Akumulasi</div>
+        <div class="metric-value" id="mTotal">—</div>
+        <div class="metric-unit" id="mUnitTotal"></div>
+      </div>
+    </section>
+
+    <!-- Main Chart -->
+    <section class="card chart-section">
+      <div class="chart-header">
+        <div class="chart-title-group">
+          <h2 class="chart-title" id="chartTitle">Pilih parameter lalu klik Ambil Data ERA5</h2>
+          <p class="chart-sub" id="chartSub">Data akan ditampilkan sebagai rata-rata bulanan</p>
+        </div>
+        <div class="legend" id="legendEl"></div>
+      </div>
+
+      <div id="loadingState" class="loading-state">
+        <div class="loading-icon-wrap">
+          <div class="loading-pulse"></div>
+        </div>
+        <p class="loading-text">Klik <strong>Ambil Data ERA5</strong> untuk memuat data iklim</p>
+        <p class="loading-hint">Sumber: ERA5 Reanalisis via Open-Meteo Archive API</p>
+      </div>
+
+      <div id="progressState" class="progress-state hidden">
+        <div class="progress-bar-wrap">
+          <div class="progress-bar" id="progressBar"></div>
+        </div>
+        <p class="progress-text" id="progressText">Mengambil data...</p>
+      </div>
+
+      <div id="errorState" class="error-state hidden">
+        <p id="errorMsg">Gagal mengambil data.</p>
+      </div>
+
+      <div id="chartWrap" class="chart-wrap hidden">
+        <canvas id="mainChart" role="img" aria-label="Grafik time-series data iklim bulanan dari ERA5 Reanalisis"></canvas>
+      </div>
+
+      <!-- ENSO annotation legend -->
+      <div class="enso-legend hidden" id="ensoLegend">
+        <div class="enso-legend-item">
+          <span class="enso-swatch swatch-elnino"></span>
+          <span>El Nino (1997, 2002, 2009, 2015, 2018, 2023)</span>
+        </div>
+        <div class="enso-legend-item">
+          <span class="enso-swatch swatch-lanina"></span>
+          <span>La Nina (1998, 1999, 2007, 2010, 2011, 2020, 2021)</span>
+        </div>
+      </div>
+
+      <div class="chart-footer" id="chartFooter"></div>
+    </section>
+
+    <!-- Variable Info -->
+    <section class="card var-info-card">
+      <h3 class="info-title">Variabel Tersedia</h3>
+      <div class="var-chips" id="varChips">
+        <span class="var-chip active" data-var="temp">Suhu 2m</span>
+        <span class="var-chip" data-var="precip">Curah Hujan</span>
+        <span class="var-chip" data-var="wind">Angin 10m</span>
+        <span class="var-chip" data-var="et0">Evapotranspirasi</span>
+        <span class="var-chip" data-var="radiation">Radiasi Matahari</span>
+        <span class="var-chip" data-var="humidity">Kelembaban Relatif</span>
+      </div>
+    </section>
+
+    <!-- Data Source Info -->
+    <!-- <section class="card source-card">
+      <div class="source-grid">
+        <div class="source-item">
+          <div class="source-badge badge-green">Reanalisis</div>
+          <h4 class="source-name">ERA5 — ECMWF</h4>
+          <p class="source-desc">Model atmosfer global yang menggabungkan observasi historis dengan model numerik. Resolusi spasial 0.25 derajat (sekitar 28 km), tersedia sejak 1940. Cocok untuk analisis tren dan variabilitas iklim jangka panjang.</p>
+        </div>
+        <div class="source-item">
+          <div class="source-badge badge-slate">API</div>
+          <h4 class="source-name">Open-Meteo Archive API</h4>
+          <p class="source-desc">Antarmuka akses data ERA5 secara gratis tanpa registrasi. Data dikembalikan dalam format JSON harian, kemudian diagregasi ke bulanan di sisi klien. Mendukung koordinat arbitrer di seluruh dunia.</p>
+        </div>
+
+      </div>
+    </section> -->
+
+    <section class="card mode-info-card hidden" id="modeInfoCard">
+      <div class="mode-info-header">
+        <span class="mode-info-label" id="modeInfoLabel">Cara Membaca</span>
+      </div>
+      <p class="mode-info-text" id="modeInfoText"></p>
+  </section>
+
+  </main>
+
+  <footer class="footer">
+    <p>Data: <a href="https://open-meteo.com" target="_blank">Open-Meteo Archive API</a> · ERA5 Reanalisis oleh ECMWF</p>
+    <p>Sains Perubahan Iklim · PBL Kelompok 8 · 2026</p>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/chart.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/main.js"></script>
+
+</body>
+</html>

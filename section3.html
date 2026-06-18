@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Klima.id — Data Satelit</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/landing.css" />
+  <style>
+    /* ── Section 3 specific styles ── */
+    .s3-main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: calc(var(--nav-h) + 2.5rem) 2rem 4rem;
+    }
+
+    .s3-header {
+      margin-bottom: 2.5rem;
+    }
+
+    .s3-label {
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      color: var(--amber);
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+      opacity: 0.8;
+    }
+
+    .s3-title {
+      font-size: clamp(24px, 3vw, 36px);
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: -0.02em;
+      margin-bottom: 0.625rem;
+    }
+
+    .s3-desc {
+      font-size: 13px;
+      font-weight: 300;
+      color: var(--text-secondary);
+      max-width: 580px;
+      line-height: 1.7;
+    }
+
+    /* ── Satellite Cards Grid ── */
+    .sat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+
+    @media (max-width: 900px) {
+      .sat-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 560px) {
+      .sat-grid { grid-template-columns: 1fr; }
+    }
+
+    .sat-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      text-decoration: none;
+      color: inherit;
+      overflow: hidden;
+      transition: transform 0.25s ease, border-color 0.25s, box-shadow 0.25s;
+      cursor: pointer;
+    }
+
+    .sat-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 0.3s;
+      pointer-events: none;
+      border-radius: var(--radius-lg);
+    }
+
+    .sat-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 16px 40px rgba(0,0,0,0.35);
+    }
+
+    .sat-card:hover::before { opacity: 1; }
+
+    /* Warna per variabel */
+    .sat-card.c-amber {
+      border-top: 2px solid var(--amber);
+    }
+    .sat-card.c-amber::before {
+      background: radial-gradient(ellipse at top, var(--amber-dim), transparent 60%);
+    }
+    .sat-card.c-amber:hover { border-color: var(--amber); }
+    .sat-card.c-amber .sat-dataset { color: var(--amber); }
+    .sat-card.c-amber .sat-arrow   { color: var(--amber); }
+    .sat-card.c-amber .sat-badge   { background: var(--amber-dim); color: var(--amber); border-color: rgba(240,167,66,0.25); }
+
+    .sat-card.c-teal {
+      border-top: 2px solid var(--accent);
+    }
+    .sat-card.c-teal::before {
+      background: radial-gradient(ellipse at top, var(--accent-dim), transparent 60%);
+    }
+    .sat-card.c-teal:hover { border-color: var(--accent); }
+    .sat-card.c-teal .sat-dataset { color: var(--accent); }
+    .sat-card.c-teal .sat-arrow   { color: var(--accent); }
+    .sat-card.c-teal .sat-badge   { background: var(--accent-dim); color: var(--accent); border-color: rgba(74,222,154,0.25); }
+
+    .sat-card.c-blue {
+      border-top: 2px solid var(--blue);
+    }
+    .sat-card.c-blue::before {
+      background: radial-gradient(ellipse at top, var(--blue-dim), transparent 60%);
+    }
+    .sat-card.c-blue:hover { border-color: var(--blue); }
+    .sat-card.c-blue .sat-dataset { color: var(--blue); }
+    .sat-card.c-blue .sat-arrow   { color: var(--blue); }
+    .sat-card.c-blue .sat-badge   { background: var(--blue-dim); color: var(--blue); border-color: rgba(91,143,249,0.25); }
+
+    .sat-card.c-red {
+      border-top: 2px solid var(--red);
+    }
+    .sat-card.c-red::before {
+      background: radial-gradient(ellipse at top, var(--red-dim), transparent 60%);
+    }
+    .sat-card.c-red:hover { border-color: var(--red); }
+    .sat-card.c-red .sat-dataset { color: var(--red); }
+    .sat-card.c-red .sat-arrow   { color: var(--red); }
+    .sat-card.c-red .sat-badge   { background: rgba(224,90,58,0.12); color: var(--red); border-color: rgba(224,90,58,0.25); }
+
+    /* Card internals */
+    .sat-dataset {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+      opacity: 0.85;
+    }
+
+    .sat-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+      margin-bottom: 0.5rem;
+    }
+
+    .sat-desc {
+      font-size: 12px;
+      font-weight: 300;
+      color: var(--text-secondary);
+      line-height: 1.65;
+      flex: 1;
+      margin-bottom: 1rem;
+    }
+
+    .sat-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 1rem;
+    }
+
+    .sat-badge {
+      font-size: 10px;
+      padding: 2px 8px;
+      border-radius: 99px;
+      border: 1px solid;
+      letter-spacing: 0.03em;
+    }
+
+    .sat-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border-light);
+    }
+
+    .sat-since {
+      font-size: 10px;
+      color: var(--text-muted);
+      letter-spacing: 0.03em;
+    }
+
+    .sat-arrow {
+      width: 18px;
+      height: 18px;
+      transition: transform 0.2s;
+      flex-shrink: 0;
+    }
+
+    .sat-card:hover .sat-arrow {
+      transform: translateX(4px);
+    }
+
+    /* Placeholder card */
+    .sat-card.placeholder {
+      opacity: 0.45;
+      pointer-events: none;
+      border-style: dashed;
+      border-top-style: solid;
+    }
+
+    .placeholder-label {
+      font-size: 10px;
+      color: var(--text-muted);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-top: auto;
+      padding-top: 0.75rem;
+    }
+
+    /* Mobile active state */
+    .sat-card:active {
+      transform: scale(0.98);
+      opacity: 0.9;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="atmosphere" aria-hidden="true">
+    <div class="atm-blob atm-1"></div>
+    <div class="atm-blob atm-2"></div>
+    <div class="atm-blob atm-3"></div>
+  </div>
+
+  <nav class="nav scrolled" id="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <span class="nav-logo-mark">K</span>
+        <span class="nav-logo-text">Klima<span class="nav-logo-dot">.id</span></span>
+      </a>
+      <div class="nav-links">
+        <a href="section1.html" class="nav-link">Reanalisis</a>
+        <a href="section2.html" class="nav-link">Data Grid</a>
+        <a href="section3.html" class="nav-link">Satelit</a>
+        <a href="section1.html" class="nav-cta">Mulai Eksplorasi</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <div class="s3-main">
+
+      <div class="s3-header">
+        <p class="s3-label">03 — Data Satelit</p>
+        <h1 class="s3-title">Citra Satelit Indonesia</h1>
+        <p class="s3-desc">
+          Eksplorasi variabel iklim Indonesia dari data penginderaan jauh
+          berbasis Google Earth Engine. Klik wilayah manapun di peta untuk
+          melihat grafik time series per lokasi.
+        </p>
+      </div>
+
+      <div class="sat-grid">
+
+        <!-- Card 1: Curah Hujan GPM — SUDAH ADA LINK -->
+        <a href="https://giviorineidventha.users.earthengine.app/view/spichgpm"
+           class="sat-card c-blue">
+          <div class="sat-dataset">GPM · NASA</div>
+          <h3 class="sat-title">Curah Hujan</h3>
+          <p class="sat-desc">Distribusi spasial curah hujan Indonesia dari data GPM IMERG. Klik lokasi untuk melihat time series.</p>
+          <div class="sat-meta">
+            <span class="sat-badge">GPM IMERG</span>
+            <span class="sat-badge">~11 km</span>
+            <!-- GANTI: tahun mulai data GPM dari temanmu -->
+            <span class="sat-badge">2000–kini</span>
+          </div>
+          <div class="sat-footer">
+            <span class="sat-since">Buka di Google Earth Engine</span>
+            <svg class="sat-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+          </div>
+        </a>
+
+        <!-- Card 2: LST — SUDAH ADA LINK -->
+        <a href="https://giviorineidventha.users.earthengine.app/view/spietaktual"
+           class="sat-card c-amber">
+          <!-- GANTI: dataset LST dari temanmu (MODIS? Landsat?) -->
+          <div class="sat-dataset">MODIS · NASA</div>
+          <h3 class="sat-title">ET Aktual (LST)</h3>
+          <!-- GANTI: deskripsi sesuai dataset temanmu -->
+          <p class="sat-desc">Suhu permukaan daratan Indonesia dari citra MODIS Terra. Berbeda dari suhu udara ERA5 — menunjukkan kondisi permukaan aktual.</p>
+          <div class="sat-meta">
+            <span class="sat-badge">MOD11A2</span>
+            <span class="sat-badge">1 km</span>
+            <!-- GANTI: tahun mulai LST -->
+            <span class="sat-badge">2001–kini</span>
+          </div>
+          <div class="sat-footer">
+            <span class="sat-since">Buka di Google Earth Engine</span>
+            <svg class="sat-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+          </div>
+        </a>
+
+        <!-- Card 3: Vegetasi — SUDAH ADA LINK -->
+        <a href="https://giviorineidventha.users.earthengine.app/view/spivegetasi"
+           class="sat-card c-teal">
+          <!-- GANTI: dataset vegetasi dari temanmu -->
+          <div class="sat-dataset">MODIS · NASA</div>
+          <h3 class="sat-title">Indeks Vegetasi (NDVI)</h3>
+          <!-- GANTI: deskripsi sesuai dataset temanmu -->
+          <p class="sat-desc">Kondisi tutupan vegetasi Indonesia dari citra MODIS. Menunjukkan kerapatan dan kesehatan vegetasi yang tidak tersedia di reanalisis.</p>
+          <div class="sat-meta">
+            <span class="sat-badge">MOD13A2</span>
+            <span class="sat-badge">1 km</span>
+            <!-- GANTI: tahun mulai NDVI -->
+            <span class="sat-badge">2001–kini</span>
+          </div>
+          <div class="sat-footer">
+            <span class="sat-since">Buka di Google Earth Engine</span>
+            <svg class="sat-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+          </div>
+        </a>
+
+        <!-- Card 4: Placeholder — GANTI dengan variabel temanmu -->
+        <a href="https://giviorineidventha.users.earthengine.app/view/spilst"
+            class="sat-card c-red">
+            <div class="sat-dataset">MODIS · NASA</div>
+            <h3 class="sat-title">Suhu Permukaan (LST)</h3>
+            <p class="sat-desc">Suhu permukaan daratan Indonesia dari citra MODIS Terra. Berbeda dari suhu udara ERA5 — menunjukkan kondisi panas permukaan aktual.</p>
+            <div class="sat-meta">
+              <span class="sat-badge">MOD11A2</span>
+              <span class="sat-badge">1 km</span>
+              <span class="sat-badge">2001–kini</span>
+            </div>
+            <div class="sat-footer">
+              <span class="sat-since">Buka di Google Earth Engine</span>
+              <svg class="sat-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M5 12h14M12 5l7 7-7 7"/>
+              </svg>
+            </div>
+        </a>
+
+        
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-left">
+        <span class="footer-logo">Klima<span>.id</span></span>
+        <p class="footer-tagline">Eksplorasi Data Iklim Indonesia</p>
+      </div>
+      <div class="footer-right">
+        <p>Sains Perubahan Iklim · PBL Kelompok 8 · IPB University · 2026</p>
+        <p>Data: <a href="https://open-meteo.com" target="_blank">Open-Meteo</a> · ERA5 oleh ECMWF · Google Earth Engine</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/landing.js"></script>
+
+</body>
+</html>

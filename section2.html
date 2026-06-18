@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Klima.id — Distribusi Spasial</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/section2.css" />
+</head>
+<body>
+
+  <header class="header">
+    <div class="header-inner">
+      <div class="header-left">
+        <a href="index.html" class="back-link">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M19 12H5M12 5l-7 7 7 7"/>
+          </svg>
+          Beranda
+        </a>
+        <div class="header-divider"></div>
+        <div>
+          <a href="index.html" style="text-decoration:none; color:inherit;">
+            <h1 class="site-title">Klima.id</h1>
+          </a>
+          <p class="site-subtitle">Distribusi Spasial ERA5</p>
+        </div>
+      </div>
+      <div class="header-right">
+        <!-- <span class="badge badge-blue">ERA5 · Leaflet.js</span> -->
+        <span class="badge badge-slate">Data Grid</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-container">
+
+    <div class="section-label">
+      <span class="section-number">02</span>
+      <span class="section-name">Distribusi Spasial Data Grid</span>
+    </div>
+
+    <!-- Control Panel -->
+    <section class="control-panel card">
+      <div class="controls-grid">
+        <div class="ctrl-group">
+          <label for="varSelect">Variabel Iklim</label>
+          <div class="select-wrap">
+            <select id="varSelect">
+              <option value="temp">Suhu Rata-rata</option>
+              <option value="precip">Curah Hujan</option>
+              <option value="wind">Kecepatan Angin</option>
+              <option value="et0">Evapotranspirasi</option>
+            </select>
+          </div>
+        </div>
+        <div class="ctrl-group">
+          <label for="yearSelect">Tahun</label>
+          <div class="select-wrap">
+            <select id="yearSelect"></select>
+          </div>
+        </div>
+        <div class="ctrl-group ctrl-action">
+          <label>&nbsp;</label>
+          <button class="btn-fetch" id="fetchBtn" onclick="fetchSpatialData()">
+            <span id="btnText">Tampilkan Peta</span>
+            <span id="btnSpinner" class="spinner hidden"></span>
+          </button>
+        </div>
+      </div>
+
+      <div class="progress-wrap hidden" id="progressWrap">
+        <div class="progress-bar-track">
+          <div class="progress-bar-fill" id="progressFill"></div>
+        </div>
+        <p class="progress-label" id="progressLabel">Mengambil data...</p>
+      </div>
+    </section>
+
+    <!-- Stats Row -->
+    <section class="metrics-row">
+      <div class="metric-card">
+        <div class="metric-label">Nilai Tertinggi</div>
+        <div class="metric-value" id="mMax">—</div>
+        <div class="metric-unit" id="mUnitMax"></div>
+        <div class="metric-loc" id="mLocMax"></div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Nilai Terendah</div>
+        <div class="metric-value" id="mMin">—</div>
+        <div class="metric-unit" id="mUnitMin"></div>
+        <div class="metric-loc" id="mLocMin"></div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Rata-rata Indonesia</div>
+        <div class="metric-value" id="mAvg">—</div>
+        <div class="metric-unit" id="mUnitAvg"></div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Rentang Nilai</div>
+        <div class="metric-value" id="mRange">—</div>
+        <div class="metric-unit" id="mUnitRange"></div>
+      </div>
+    </section>
+
+    <!-- Map Section -->
+    <section class="card map-section">
+      <div class="map-header">
+        <div>
+          <h2 class="chart-title" id="mapTitle">Pilih variabel dan tahun, lalu klik Tampilkan Peta</h2>
+          <p class="chart-sub" id="mapSub">Data ERA5 dari 30 titik tersebar di seluruh Indonesia</p>
+        </div>
+        <div class="color-legend hidden" id="colorLegend">
+          <div class="legend-gradient" id="legendGradient"></div>
+          <div class="legend-labels">
+            <span id="legendMin">—</span>
+            <span id="legendMid">—</span>
+            <span id="legendMax">—</span>
+          </div>
+          <div class="legend-caption" id="legendCaption"></div>
+        </div>
+      </div>
+
+      <div id="mapIdle" class="map-idle">
+        <div class="loading-pulse"></div>
+        <p class="loading-text">Klik <strong>Tampilkan Peta</strong> untuk memuat distribusi spasial</p>
+        <p class="loading-hint">30 titik data ERA5 akan ditampilkan di seluruh Indonesia</p>
+      </div>
+
+      <div id="mapError" class="error-state hidden">
+        <p id="errorMsg">Gagal mengambil data.</p>
+      </div>
+
+      <div id="mapWrap" class="map-wrap hidden">
+        <div id="leafletMap"></div>
+      </div>
+
+      <div class="chart-footer" id="mapFooter"></div>
+    </section>
+
+    <!-- Info Cards -->
+    <section class="card source-card">
+      <div class="source-grid">
+        <div class="source-item">
+          <div class="source-badge badge-blue">Data Grid</div>
+          <h4 class="source-name">Apa itu Data Grid?</h4>
+          <p class="source-desc">Data grid adalah format penyimpanan data spasial dalam sel-sel berukuran seragam. ERA5 menyimpan data atmosfer global dalam grid resolusi 0.25 derajat, artinya setiap sel mewakili area sekitar 28 x 28 km di khatulistiwa.</p>
+        </div>
+        <div class="source-item">
+          <div class="source-badge badge-green">Kelebihan</div>
+          <h4 class="source-name">Mengapa Data Grid Penting?</h4>
+          <p class="source-desc">Data titik tunggal hanya merepresentasikan satu lokasi. Data grid memperlihatkan bagaimana variabel iklim terdistribusi secara geografis, dapat melihat pola yang tidak bisa terlihat dari satu stasiun observasi saja.</p>
+        </div>
+        <div class="source-item">
+          <div class="source-badge badge-slate">Metode</div>
+          <h4 class="source-name">Cara Pengambilan Data</h4>
+          <p class="source-desc">Setiap titik difetch secara paralel dari Open-Meteo Archive API menggunakan koordinat lat/lon masing-masing. Data harian kemudian diagregasi menjadi nilai tahunan di sisi klien sebelum divisualisasikan di peta.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <p>Data: <a href="https://open-meteo.com" target="_blank">Open-Meteo Archive API</a> · ERA5 Reanalisis oleh ECMWF</p>
+    <p>Sains Perubahan Iklim · PBL Kelompok 8 · 2026</p>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/section2.js"></script>
+
+</body>
+</html>
